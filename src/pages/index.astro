@@ -1,11 +1,179 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
-
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+const NOW = new Date().getFullYear();
 ---
+<html lang="es" class="scroll-smooth">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Currículum Vitae — Edith Palacios</title>
+    <meta name="description" content="Currículum profesional de Edith Palacios, Desarrolladora de Software." />
+    <link rel="icon" href="/favicon.ico" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Merriweather:wght@700&display=swap" rel="stylesheet">
 
-<Layout>
-	<Welcome />
-</Layout>
+    <!-- Estilos de impresión (Opción A) -->
+    <style>
+      @media print {
+        @page { size: A4; margin: 16mm; }
+        /* Fondo blanco y sin sombras/bordes que “ensucien” el PDF */
+        html, body { background: #fff !important; }
+        header, footer { box-shadow: none !important; border: 0 !important; }
+        .print\:hidden { display: none !important; }
+        /* Tintas y tipografías sobrias */
+        h1, h2, h3, p, li, a { color: #111 !important; text-decoration: none !important; }
+        /* Evitar cortes feos entre bloques */
+        section, article, div { break-inside: avoid; }
+      }
+      /* Iconos más discretos */
+      svg { width: .75rem; height: .75rem; vertical-align: middle; }
+    </style>
+  </head>
+
+  <body class="bg-gray-100 text-gray-900 font-[Inter] antialiased leading-relaxed">
+    <!-- Encabezado -->
+    <header class="bg-white border-b border-gray-200 print:border-none">
+      <div class="max-w-4xl mx-auto flex flex-col sm:flex-row items-center sm:items-end sm:justify-between gap-6 px-6 py-10">
+        <div class="text-center sm:text-left">
+          <h1 class="text-3xl md:text-4xl font-[Merriweather] tracking-tight text-[#1E3A8A]">Edith Palacios</h1>
+          <p class="mt-1 text-gray-600 text-lg">Ingeniera en Computación · Desarrolladora de Software</p>
+          <p class="mt-2 text-gray-500 text-sm">Astro · Tailwind CSS · Node.js · Laravel</p>
+        </div>
+        <img src="/avatar.jpg" alt="Foto profesional de Edith Palacios"
+             class="w-28 h-28 rounded-full border border-gray-300 object-cover shadow-sm" />
+      </div>
+    </header>
+
+    <!-- Contenido -->
+    <main class="max-w-4xl mx-auto bg-white shadow-sm rounded-lg mt-8 mb-12 px-6 py-10 space-y-10 print:shadow-none print:rounded-none print:px-0">
+      <!-- Perfil -->
+      <section>
+        <h2 class="text-xl font-semibold text-gray-800 border-b border-gray-300/70 pb-2 mb-4 uppercase tracking-wide">
+          Perfil profesional
+        </h2>
+        <p class="text-gray-800">
+          Desarrolladora de software orientada a resultados, con experiencia en el diseño y construcción de interfaces
+          eficientes, accesibles y mantenibles. Enfocada en rendimiento, calidad y buenas prácticas; manejo de
+          <strong>Astro</strong>, <strong>Tailwind CSS</strong>, <strong>Node.js</strong> y <strong>Laravel</strong>.
+        </p>
+      </section>
+
+      <!-- Experiencia -->
+      <section>
+        <h2 class="text-xl font-semibold text-gray-800 border-b border-gray-300/70 pb-2 mb-4 uppercase tracking-wide">
+          Experiencia profesional
+        </h2>
+
+        <article class="border border-gray-200 rounded-lg p-5 hover:shadow-sm transition-shadow duration-200">
+          <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
+            <h3 class="font-medium text-gray-900">Proyecto DentalAME — Sistema de Gestión Odontológica</h3>
+            <span class="text-sm text-gray-500">2024–{NOW}</span>
+          </div>
+          <p class="text-sm text-gray-600 mt-0.5">Desarrolladora Frontend · Laravel · MySQL · Tailwind CSS</p>
+          <ul class="mt-3 list-disc list-inside text-gray-800 space-y-1">
+            <li>Implementación de interfaces responsivas y accesibles.</li>
+            <li>Integración con APIs y validaciones del lado del cliente.</li>
+            <li>Optimización de rendimiento y accesibilidad (Lighthouse &gt; 90).</li>
+          </ul>
+        </article>
+
+        <article class="border border-gray-200 rounded-lg p-5 mt-4 hover:shadow-sm transition-shadow duration-200">
+          <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
+            <h3 class="font-medium text-gray-900">Scares Pets — Dispositivo IoT Repelente</h3>
+            <span class="text-sm text-gray-500">2024–{NOW}</span>
+          </div>
+          <p class="text-sm text-gray-600 mt-0.5">UI con Astro · Telemetría · Documentación técnica</p>
+          <ul class="mt-3 list-disc list-inside text-gray-800 space-y-1">
+            <li>Diseño de panel web con Astro/Tailwind para monitoreo de sensores.</li>
+            <li>Elaboración de documentación técnica y pruebas funcionales.</li>
+          </ul>
+        </article>
+      </section>
+
+      <!-- Habilidades -->
+      <section>
+        <h2 class="text-xl font-semibold text-gray-800 border-b border-gray-300/70 pb-2 mb-4 uppercase tracking-wide">
+          Habilidades técnicas
+        </h2>
+        <div class="flex flex-wrap gap-2">
+          {[
+            "Astro","Tailwind CSS","JavaScript","TypeScript","Node.js",
+            "Laravel","React","Git/GitHub","REST APIs","MySQL","Accesibilidad","SEO"
+          ].map(skill => (
+            <span class="px-3 py-1 rounded-full text-sm bg-gray-200 text-gray-800">{skill}</span>
+          ))}
+        </div>
+      </section>
+
+      <!-- Educación -->
+      <section>
+        <h2 class="text-xl font-semibold text-gray-800 border-b border-gray-300/70 pb-2 mb-4 uppercase tracking-wide">
+          Formación académica
+        </h2>
+        <div class="border border-gray-200 rounded-lg p-5">
+          <h3 class="font-medium text-gray-900">Licenciatura en Computación</h3>
+          <p class="text-sm text-gray-600">Universidad · 2020–{NOW}</p>
+          <p class="mt-2 text-gray-800">
+            Énfasis en desarrollo de software, estructuras de datos y metodologías ágiles.
+          </p>
+        </div>
+      </section>
+
+      <!-- Contacto -->
+      <section>
+        <h2 class="text-xl font-semibold text-gray-800 border-b border-gray-300/70 pb-2 mb-4 uppercase tracking-wide">
+          Información de contacto
+        </h2>
+
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div class="border border-gray-200 rounded-lg p-5">
+            <p class="flex items-center gap-2">
+              <!-- Email -->
+              <svg class="text-gray-500" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M1.5 8.67V18A2.25 2.25 0 003.75 20.25h16.5A2.25 2.25 0 0022.5 18V8.67l-9.07 5.65a2.25 2.25 0 01-2.36 0L1.5 8.67z"/><path d="M22.5 6.75A2.25 2.25 0 0020.25 4.5H3.75A2.25 2.25 0 001.5 6.75l10.07 6.28a.75.75 0 00.78 0L22.5 6.75z"/></svg>
+              <a href="mailto:edith@example.com" class="text-blue-800 hover:text-blue-900 transition">edith@example.com</a>
+            </p>
+            <p class="flex items-center gap-2 mt-2">
+              <!-- Teléfono -->
+              <svg class="text-gray-500" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 011 1V21a1 1 0 01-1 1C10.07 22 2 13.93 2 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.24.2 2.45.57 3.57a1 1 0 01-.24 1.02l-2.2 2.2z"/></svg>
+              <span>+52 123 456 7890</span>
+            </p>
+          </div>
+
+          <div class="border border-gray-200 rounded-lg p-5">
+            <p class="flex items-center gap-2">
+              <!-- GitHub -->
+              <svg class="text-gray-500" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 00-3.64 22.42c.58.11.79-.25.79-.56v-2.17c-3.22.7-3.9-1.4-3.9-1.4-.53-1.34-1.3-1.7-1.3-1.7-1.07-.74.08-.73.08-.73 1.18.08 1.8 1.22 1.8 1.22 1.05 1.79 2.75 1.27 3.42.97.11-.76.41-1.27.74-1.56-2.57-.29-5.27-1.28-5.27-5.7 0-1.26.45-2.28 1.2-3.09-.12-.29-.52-1.48.12-3.08 0 0 .98-.31 3.2 1.18a10.9 10.9 0 015.82 0c2.22-1.49 3.2-1.18 3.2-1.18.64 1.6.24 2.79.12 3.08.75.81 1.2 1.83 1.2 3.09 0 4.43-2.71 5.41-5.29 5.69.42.36.79 1.08.79 2.18v3.24c0 .31.21.68.8.56A11.5 11.5 0 0012 .5z"/></svg>
+              <a href="https://github.com/tuusuario" target="_blank" rel="noreferrer" class="text-blue-800 hover:text-blue-900 transition">github.com/tuusuario</a>
+            </p>
+            <p class="flex items-center gap-2 mt-2">
+              <!-- LinkedIn -->
+              <svg class="text-gray-500" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M19 0H5C2.24 0 0 2.24 0 5v14c0 2.76 2.24 5 5 5h14c2.76 0 5-2.24 5-5V5c0-2.76-2.24-5-5-5zM8.59 19H6.11V9.28h2.48V19zM7.35 8.12h-.02C6.49 8.12 6 7.6 6 6.92c0-.69.5-1.2 1.36-1.2.86 0 1.35.51 1.37 1.2 0 .68-.51 1.2-1.38 1.2zM20 19h-2.48v-5.19c0-1.31-.47-2.2-1.65-2.2-.9 0-1.43.6-1.66 1.18-.09.22-.11.52-.11.83V19H11.6s.03-8.86 0-9.72H14v1.38c.33-.51.92-1.24 2.23-1.24 1.63 0 2.86 1.06 2.86 3.34V19z"/></svg>
+              <a href="https://linkedin.com/in/tuusuario" target="_blank" rel="noreferrer" class="text-blue-800 hover:text-blue-900 transition">linkedin.com/in/tuusuario</a>
+            </p>
+          </div>
+        </div>
+
+        <!-- Botones -->
+        <div class="mt-6 flex flex-wrap gap-3 print:hidden">
+          <!-- Opción A: imprimir/guardar PDF -->
+          <button
+            onclick="window.print()"
+            class="px-4 py-2 rounded-md border border-gray-300 bg-white text-gray-800 text-sm hover:border-gray-400 transition"
+            aria-label="Imprimir o guardar como PDF"
+          >
+            Descargar CV (PDF)
+          </button>
+
+          <!-- Contacto -->
+          <a href="mailto:edith@example.com"
+             class="px-4 py-2 rounded-md bg-[#1E3A8A] text-white text-sm hover:bg-[#1a3379] transition">
+            Contactar
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <!-- Pie -->
+    <footer class="max-w-4xl mx-auto px-6 pb-8 text-center text-sm text-gray-600">
+      <p>© {NOW} Edith Palacios — Todos los derechos reservados.</p>
+    </footer>
+  </body>
+</html>
